@@ -1,0 +1,44 @@
+/*--------------------------------------*/
+/* Stili per DataTables e la pagina admin */
+/*--------------------------------------*/
+
+/* 1. DataTables: forziamo che il menu "Visualizza" e i pulsanti si visualizzino in righe separate */
+.dataTables_length,
+.dt-buttons {
+    display: block;
+    width: 100%;
+    margin-bottom: 10px;
+}
+
+/* 2. Il campo di ricerca (filter) deve avere lo sfondo bianco */
+.dataTables_filter input {
+    background-color: #fff !important;
+    border: 1px solid #ccc;
+    padding: 4px;
+}
+
+/* 3. Aggiungiamo margine superiore alla tabella per separarla dalla barra di ricerca */
+
+ADMIN PAGE Accordion Nuovo Cliente 
+.accordion-button {
+    background-color: #3e9310;
+    color: #fff;
+    padding: 10px;
+    cursor: pointer;
+    border: none;
+    text-align: left;
+    outline: none;
+    width: auto;
+    font-size: 16px;
+    transition: 0.4s;
+    margin-top: 10px;
+}
+    .accordion-button.active, .accordion-button:hover {
+        background-color: #3e9310;
+    }
+    .accordion-content {
+        display: none;
+        padding: 10px;
+        background-color: #fff;
+        border: 1px solid #ccc;
+    }
