@@ -222,7 +222,10 @@ if (isset($_POST['bulk_update']) && !empty($_POST['order_ids'])) {
         <!-- TABELLA ORDINI SALVATI (con form per bulk update e salvataggio singolo riga) -->
         <div class="header-wrapper">
             <h2>Ordini Inseriti</h2>
-			<button class="accordion-button button button-primary" style="margin-bottom:30px">&#43; Inserisci Nuovo Ordine</button>
+            <div class="tracking-buttons">
+                <button type="button" class="accordion-button button add-order-btn">&#43; Inserisci Nuovo Ordine</button>
+                <input type="submit" name="bulk_update" class="button update-status-btn" value="Aggiorna Stato Selezionati" form="bulk_update_form">
+            </div>
        <!-- 3) Accordion per INSERIRE NUOVO ORDINE -->
         <div class="accordion-content">
             <form method="post" style="margin:30px 0">
@@ -240,10 +243,6 @@ if (isset($_POST['bulk_update']) && !empty($_POST['order_ids'])) {
                         <td><input type="email" name="email" id="email" required></td>
                     </tr>
                     <tr>
-                        <th scope="row"><label for="tracking">Tracking</label></th>
-                        <td><input type="text" name="tracking" id="tracking" required></td>
-                    </tr>
-                    <tr>
                         <th scope="row"><label for="spedizioniere">Spedizioniere</label></th>
                         <td>
                             <select name="spedizioniere" id="spedizioniere">
@@ -254,6 +253,10 @@ if (isset($_POST['bulk_update']) && !empty($_POST['order_ids'])) {
                                 <option value="SDA">SDA</option>
                             </select>
                         </td>
+                    </tr>
+                    <tr>
+                        <th scope="row"><label for="tracking">Tracking</label></th>
+                        <td><input type="text" name="tracking" id="tracking" required></td>
                     </tr>
                     <tr>
                         <th scope="row"><label for="note">Note</label></th>
@@ -268,7 +271,7 @@ if (isset($_POST['bulk_update']) && !empty($_POST['order_ids'])) {
         <!-- Un solo form che racchiude la tabella.
             - "bulk_update" per il pulsante "Aggiorna Stato Selezionati"
             - "save_row" (con valore = id) per salvare la singola riga. -->
-        <form method="post">
+        <form method="post" id="bulk_update_form">
             <table id="trackingOrdersTable" class="wp-list-table widefat fixed striped">
                 <thead>
                     <tr>
@@ -297,50 +300,50 @@ if (isset($_POST['bulk_update']) && !empty($_POST['order_ids'])) {
                                 </td>
 
                                 <!-- CLIENTE (input text) -->
-                                <td>
-                                    <input type="text" 
-                                        name="cliente[<?php echo $order->id; ?>]" 
-                                        value="<?php echo esc_attr($order->cliente); ?>" 
+                                <td data-search="<?php echo esc_attr($order->cliente); ?>" data-order="<?php echo esc_attr($order->cliente); ?>">
+                                    <input type="text"
+                                        name="cliente[<?php echo $order->id; ?>]"
+                                        value="<?php echo esc_attr($order->cliente); ?>"
                                         style="width: 100px;">
                                 </td>
 
                                 <!-- ACQUISTO (input text) -->
-                                <td>
-                                    <input type="text" 
-                                        name="acquisto[<?php echo $order->id; ?>]" 
-                                        value="<?php echo esc_attr($order->acquisto); ?>" 
+                                <td data-search="<?php echo esc_attr($order->acquisto); ?>" data-order="<?php echo esc_attr($order->acquisto); ?>">
+                                    <input type="text"
+                                        name="acquisto[<?php echo $order->id; ?>]"
+                                        value="<?php echo esc_attr($order->acquisto); ?>"
                                         style="width: 100px;">
                                 </td>
 
                                 <!-- EMAIL (input email) -->
-                                <td>
-                                    <input type="email" 
-                                        name="email[<?php echo $order->id; ?>]" 
-                                        value="<?php echo esc_attr($order->email); ?>" 
+                                <td data-search="<?php echo esc_attr($order->email); ?>" data-order="<?php echo esc_attr($order->email); ?>">
+                                    <input type="email"
+                                        name="email[<?php echo $order->id; ?>]"
+                                        value="<?php echo esc_attr($order->email); ?>"
                                         style="width: 150px;">
                                 </td>
                                 <!-- SPEDIZIONIERE (select) -->
-                                <td>
+                                <td data-search="<?php echo esc_attr($order->spedizioniere); ?>" data-order="<?php echo esc_attr($order->spedizioniere); ?>">
                                     <select name="spedizioniere[<?php echo $order->id; ?>]" style="width: 80px;">
                                         <option value="Fedex" <?php selected($order->spedizioniere, 'Fedex'); ?>>FedEx</option>
                                         <option value="UPS"   <?php selected($order->spedizioniere, 'UPS'); ?>>UPS</option>
                                         <option value="DHL"   <?php selected($order->spedizioniere, 'DHL'); ?>>DHL</option>
-										<option value="TNT"   <?php selected($order->spedizioniere, 'TNT'); ?>>TNT</option>
-										<option value="SDA"   <?php selected($order->spedizioniere, 'SDA'); ?>>SDA</option>
+                                        <option value="TNT"   <?php selected($order->spedizioniere, 'TNT'); ?>>TNT</option>
+                                        <option value="SDA"   <?php selected($order->spedizioniere, 'SDA'); ?>>SDA</option>
                                     </select>
                                 </td>
                                 <!-- TRACKING (input text) -->
-                                <td>
-                                    <input type="text" 
-                                        name="tracking[<?php echo $order->id; ?>]" 
-                                        value="<?php echo esc_attr($order->tracking); ?>" 
+                                <td data-search="<?php echo esc_attr($order->tracking); ?>" data-order="<?php echo esc_attr($order->tracking); ?>">
+                                    <input type="text"
+                                        name="tracking[<?php echo $order->id; ?>]"
+                                        value="<?php echo esc_attr($order->tracking); ?>"
                                         style="width: 100px;">
                                 </td>
 
                                 <!-- NOTE (textarea) -->
-                                <td>
-                                    <textarea name="note[<?php echo $order->id; ?>]" rows="2" style="width: 120px;"><?php 
-                                        echo esc_textarea($order->note); 
+                                <td data-search="<?php echo esc_attr($order->note); ?>" data-order="<?php echo esc_attr($order->note); ?>">
+                                    <textarea name="note[<?php echo $order->id; ?>]" rows="2" style="width: 120px;"><?php
+                                        echo esc_textarea($order->note);
                                     ?></textarea>
                                 </td>
 
@@ -364,23 +367,16 @@ if (isset($_POST['bulk_update']) && !empty($_POST['order_ids'])) {
 
                                 <!-- AZIONI (Aggiorna Stato, Elimina, Salva) -->
                                 <td>
-                                    <!-- Pulsante SALVA: invia i dati della riga -->
-                                    <button type="submit" 
-                                            class="button" 
-                                            name="save_row" 
-                                            value="<?php echo $order->id; ?>">💾
+                                    <button type="submit" class="button save-icon" name="save_row" value="<?php echo $order->id; ?>">
+                                        <span class="dashicons dashicons-yes"></span>
                                     </button>
 
-                                    <!-- Aggiorna Stato (singolo) -->
-                                    <a href="?page=tracking-ordini&action=update&id=<?php echo esc_attr($order->id); ?>" 
-                                    class="button">🔄
+                                    <a href="?page=tracking-ordini&action=update&id=<?php echo esc_attr($order->id); ?>" class="button update-icon">
+                                        <span class="dashicons dashicons-update"></span>
                                     </a>
 
-                                    <!-- Elimina Ordine -->
-                                    <a href="?page=tracking-ordini&action=delete&id=<?php echo esc_attr($order->id); ?>"
-                                    class="button"
-                                    onclick="return confirm('Sei sicuro di voler archiviare questo ordine?');">
-                                    📁
+                                    <a href="?page=tracking-ordini&action=delete&id=<?php echo esc_attr($order->id); ?>" class="button archive-icon">
+                                        <span class="dashicons dashicons-archive"></span>
                                     </a>
                                 </td>
                             </tr>
@@ -391,10 +387,7 @@ if (isset($_POST['bulk_update']) && !empty($_POST['order_ids'])) {
                 </tbody>
             </table>
 
-            <!-- Pulsante per l'aggiornamento bulk degli ordini selezionati -->
-            <p style="margin-top:10px;">
-                <input type="submit" name="bulk_update" class="button button-primary" value="Aggiorna Stato Selezionati">
-            </p>
+            <!-- pulsante bulk spostato in header -->
         </form>
 
         </div>
@@ -422,28 +415,37 @@ if (isset($_POST['bulk_update']) && !empty($_POST['order_ids'])) {
     <?php if ($orders): ?>
     // Inizializza DataTables
     jQuery(document).ready(function($){
-        $('#trackingOrdersTable').DataTable({
+        var table = $('#trackingOrdersTable').DataTable({
             // Usa 'lBfrtip' per includere anche il menu che permette di selezionare il numero di risultati
             dom: 'lBfrtip',
             buttons: [
                 'copy', 'csv', 'excel', 'pdf', 'print'
             ],
-            pageLength: 10,
+            pageLength: -1,
             lengthMenu: [[10, 20, 50, 100, -1], [10, 20, 50, 100, "Tutti"]],
-            // Imposta larghezze fisse per ciascuna colonna per una migliore proporzione:
             columnDefs: [
                 { width: "3%", targets: 0 },   // Checkbox
                 { width: "8%", targets: 1 },  // Cliente
                 { width: "8%", targets: 2 },  // Acquisto
                 { width: "10%", targets: 3 },  // Email
-                { width: "8%", targets: 4 },  // Tracking
-                { width: "10%", targets: 5 },  // Spedizioniere
+                { width: "10%", targets: 4 },  // Spedizioniere
+                { width: "8%",  targets: 5 },  // Tracking
                 { width: "10%", targets: 6 },  // Note
                 { width: "15%", targets: 7 },  // Stato
                 { width: "10%", targets: 8 },  // Ultimo Update
-                { width: "10%",  targets: 9 }   // Azioni
+                { width: "10%",  targets: 9 }, // Azioni
+                {
+                  // ricerca/ordinamento sui valori attuali degli input
+                  targets: [1,2,3,4,5,6],
+                  render: function (data, type, row, meta) {
+                    var $cell = $(meta.settings.aoData[meta.row].anCells[meta.col]);
+                    if (type === 'display') { return $cell.html(); }
+                    var $el = $cell.find('input, textarea, select');
+                    return $el.length ? $el.val() : data;
+                  }
+                }
             ],
-                language: {
+            language: {
             "sEmptyTable":     "Nessun dato disponibile nella tabella",
             "sInfo":           "Vista da _START_ a _END_ di _TOTAL_ elementi",
             "sInfoEmpty":      "Vista da 0 a 0 di 0 elementi",
@@ -477,6 +479,15 @@ if (isset($_POST['bulk_update']) && !empty($_POST['order_ids'])) {
         });
     });
     <?php endif; ?>
+    </script>
+
+    <script>
+    // sincronizza ricerca/ordinamento quando cambiano i campi
+    jQuery(document).on('input change', '#trackingOrdersTable input, #trackingOrdersTable textarea, #trackingOrdersTable select', function(){
+        var table = jQuery('#trackingOrdersTable').DataTable();
+        var cell = table.cell(jQuery(this).closest('td'));
+        cell.invalidate('data'); table.draw(false);
+    });
     </script>
 
     <?php
