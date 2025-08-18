@@ -19,7 +19,7 @@
 
 /* 3. Aggiungiamo margine superiore alla tabella per separarla dalla barra di ricerca */
 
-ADMIN PAGE Accordion Nuovo Cliente 
+/* ADMIN PAGE Accordion Nuovo Cliente */
 .accordion-button {
     background-color: #3e9310;
     color: #fff;
@@ -42,3 +42,14 @@ ADMIN PAGE Accordion Nuovo Cliente
         background-color: #fff;
         border: 1px solid #ccc;
     }
+
+/* Pulsanti header */
+.tracking-buttons { display:flex; gap:10px; margin: 10px 0 20px; }
+.add-order-btn     { background:#ffc107 !important; color:#000 !important; border:none !important; }
+.update-status-btn { background:#28a745 !important; color:#fff !important; border:none !important; }
+
+/* Colori icone azioni */
+.save-icon span    { color:#28a745; }
+.update-icon span  { color:#ffc107; }
+.archive-icon span { color:#dc3545; }
+

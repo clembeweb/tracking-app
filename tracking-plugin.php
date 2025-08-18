@@ -152,6 +152,10 @@ function tracking_app_enqueue_styles() {
 // Aggancia l'enqueue all'azione admin_enqueue_scripts
 add_action('admin_enqueue_scripts', 'tracking_app_enqueue_styles');
 
+// Icone dashicons in admin
+add_action('admin_enqueue_scripts', function(){
+    wp_enqueue_style('dashicons');
+});
 function tracking_plugin_enqueue_scripts() {
     // Carica i CSS
     wp_enqueue_style('datatables-css', 'https://cdn.datatables.net/1.13.4/css/jquery.dataTables.min.css', array(), '1.13.4', 'all');
@@ -245,7 +249,12 @@ function check_label_status($order) {
         }
     }
 
-    // Verifica se lo stato indica la consegna (confronto per uguaglianza)
+    // Match "delivered"/"consegnato" ovunque nella stringa (tutti i corrieri)
+    $status_lower = strtolower($status);
+    if (strpos($status_lower, 'delivered') !== false || strpos($status_lower, 'consegnato') !== false) {
+        return $icon_success . ' Consegnato</br><a href="?page=tracking-order-details&id='.$order->id.'">Dettagli Ordine</a>';
+    }
+    // Fallback legacy: confronto puntuale per corriere
     if (isset($conf['delivered']) && $status === $conf['delivered']) {
         return $icon_success . ' Consegnato</br><a href="?page=tracking-order-details&id='.$order->id.'">Dettagli Ordine</a>';
     }
